@@ -54,16 +54,19 @@ export async function parseIntent(text) {
   return normalize(intent);
 }
 
-function normalize(i) {
-  const actions = ['find', 'move', 'copy', 'open', 'reveal', 'pwd', 'list', 'unknown'];
+export function normalize(i) {
+  const actions = ['find', 'move', 'copy', 'open', 'reveal', 'pwd', 'list', 'git', 'unknown'];
   const num = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Number(v) : null);
   const kind = i.kind ? String(i.kind).replace(/^\./, '').toLowerCase() : null;
-  let name = i.name ? String(i.name).trim() || null : null;
+  let name = i.name ? String(i.name).replace(/[\/\\~]+/g, ' ').trim() || null : null; // "/Dev" -> "Dev"
   if (name && kind && name.toLowerCase() === kind) name = null; // model echoed the type as a name
   return {
     action: actions.includes(i.action) ? i.action : 'unknown',
+    dir: i.dir ? String(i.dir) : null,
+    git: Array.isArray(i.git) ? i.git.map(String) : null,
     previous: i.previous === true,
-    type: ['repo', 'folder', 'file'].includes(i.type) ? i.type : null,
+    // "file" is only trusted when a file type (pdf, png...) is given; otherwise the match may be a folder
+    type: ['repo', 'folder', 'file'].includes(i.type) && !(i.type === 'file' && !kind) ? i.type : null,
     name,
     kind,
     within_days: num(i.within_days),

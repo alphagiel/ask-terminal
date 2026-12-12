@@ -29,6 +29,9 @@ You need [Node 20+](https://nodejs.org) and [Ollama](https://ollama.com).
 # 1. get a small local model (one time)
 ollama pull qwen2.5vl:3b
 
+# 1b. (recommended) a tiny model that understands many ways of asking
+ollama pull nomic-embed-text
+
 # 2. install
 npm install -g talk-to-terminal
 
@@ -96,6 +99,7 @@ Trade-off: a small local model is less clever than a big cloud one. Plain phrasi
 
 - **Picker:** `↑` `↓` to move, `Enter` to select, `q` or `Esc` to go back or quit.
 - **`--yes`** skips the confirm on move and copy.
+- **`--hidden`** also searches hidden folders like `.config` and `.wrangler` (skipped by default).
 - **`--debug`** prints what the AI understood.
 - In zsh, put quotes around anything with `?` or `*`.
 
@@ -150,3 +154,13 @@ Issues and PRs welcome. Ideas: Linux support, bash and fish helpers, more action
 ## License
 
 [MIT](LICENSE)
+
+
+## How it understands you
+
+1. **Embeddings pick the job.** Every example phrase in `src/jobs.json` is turned into numbers; your sentence is matched to the closest meaning (find, go, list, git status...).
+2. **Plain code pulls out the details** (name, file type, dates, destination) in `src/extract.js`.
+3. **If it isn't sure, it asks you** ("Did you mean: Find it / Go to that folder"). The small chat model is only a backup.
+
+Teach it a new way of asking: add a phrase to `src/jobs.json` (use `{n}` where a name goes).
+Check how well it works: `npm test` (scores `test/cases.json`).

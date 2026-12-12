@@ -10,28 +10,32 @@ const JUNK = new Set(['node_modules', 'site-packages', 'venv', '__pycache__', 'L
 const esc = (s) => s.replace(/["\\]/g, '\\$&');
 
 // Hidden folders (.venv, .git, .claude...) and dependency junk are never results.
-const isJunk = (p) =>
-  p.slice(os.homedir().length).split('/').some((seg) => seg.startsWith('.') || JUNK.has(seg));
+const ALWAYS_SKIP = new Set(['.git', '.Trash']);
+const isJunk = (p, hidden) =>
+  p.slice(os.homedir().length).split('/').some((seg) =>
+    JUNK.has(seg) || (hidden ? ALWAYS_SKIP.has(seg) : seg.startsWith('.')));
 
-export async function search({ name, kind, type, within_days }, limit = 15) {
+export async function search({ name, kind, type, within_days }, limit = 15, { hidden = false } = {}) {
   const words = (name || '').split(/\s+/).filter(Boolean);
+  const last = words.slice(-1); // the disk search uses the last word; all words are checked against the path below
   if (!words.length && !kind && !within_days && !type) throw new Error('Nothing to search for.');
 
   let found = [];
   try {
-    const parts = words.map((w) => `kMDItemFSName == "*${esc(w)}*"c`);
+    const parts = last.map((w) => `kMDItemFSName == "*${esc(w)}*"c`);
     if (kind) parts.push(`kMDItemFSName == "*.${esc(kind)}"c`);
     if (within_days) parts.push(`kMDItemFSContentChangeDate >= $time.today(-${Math.ceil(within_days)})`);
-    if (parts.length) {
+    if (parts.length && !hidden) { // Spotlight does not index hidden folders
       const { stdout } = await run('mdfind', ['-onlyin', os.homedir(), parts.join(' && ')], { maxBuffer: 1 << 26 });
       found = stdout.split('\n');
     }
   } catch { /* fall back to find */ }
-  if (!found.filter(Boolean).length) found = await slowFind({ words, kind, type, within_days });
+  if (!found.filter(Boolean).length) found = await slowFind({ words: last, kind, type, within_days, hidden });
 
   const q = words.join(' ').toLowerCase();
   const items = found
-    .filter((p) => p && !isJunk(p))
+    .filter((p) => p && !isJunk(p, hidden))
+    .filter((p) => { const rel = p.slice(os.homedir().length).toLowerCase(); return words.every((w) => rel.includes(w.toLowerCase())); })
     .map((p) => {
       try { const s = statSync(p); return { path: p, mtime: s.mtimeMs, dir: s.isDirectory() }; } catch { return null; }
     })
@@ -47,15 +51,17 @@ export async function search({ name, kind, type, within_days }, limit = 15) {
   const score = (x) => {
     const n = path.basename(x.path).toLowerCase();
     const flat = n.replace(/[-_.\s]+/g, ' ');
-    if (n === q || flat === q) return 0;
+    const flatPath = x.path.toLowerCase().replace(/[-_./\s]+/g, ' ');
+    if (q && (n === q || flat === q || flatPath.endsWith(' ' + q))) return 0;
     if (flat.startsWith(q)) return 1;
     return 2 + Math.max(0, n.length - q.length) / 100;
   };
   return items.sort((a, b) => score(a) - score(b) || b.mtime - a.mtime).slice(0, limit).map((x) => x.path);
 }
 
-async function slowFind({ words, kind, type, within_days }) {
-  const args = [os.homedir(), '(', '-name', '.*', ...[...JUNK].flatMap((j) => ['-o', '-name', j]), ')', '-prune', '-o'];
+async function slowFind({ words, kind, type, within_days, hidden }) {
+  const pruned = hidden ? [...ALWAYS_SKIP, ...JUNK] : ['.*', ...JUNK];
+  const args = [os.homedir(), '(', '-name', pruned[0], ...pruned.slice(1).flatMap((j) => ['-o', '-name', j]), ')', '-prune', '-o'];
   for (const w of words) args.push('-iname', `*${w}*`);
   if (kind) args.push('-iname', `*.${kind}`);
   if (within_days) args.push('-mtime', `-${Math.ceil(within_days)}`);
