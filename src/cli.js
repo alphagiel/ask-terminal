@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { execFile } from 'node:child_process';
 import os from 'node:os';
-import { parseIntent, MODEL } from './llm.js';
+import { MODEL } from './llm.js';
+import { parseIntent } from './intent.js';
 import { search } from './search.js';
 import { saveLast, loadLast } from './state.js';
 import { transfer } from './mover.js';
@@ -13,6 +14,7 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 const yes = args.includes('--yes');
 const debug = args.includes('--debug');
+const hidden = args.includes('--hidden');
 const text = args.filter((a) => !a.startsWith('--')).join(' ').trim();
 
 if (!text) {
@@ -24,21 +26,40 @@ if (!text) {
   ask move the second one to ~/Desktop
   ask copy them to backup/
 
-Flags: --yes (skip confirm)  --debug (show how it understood you)`);
+Flags: --yes (skip confirm)  --hidden (search hidden folders)  --debug (show how it understood you)`);
   process.exit(0);
 }
 
-const tidy = (p) => p.replace(os.homedir(), '~');
+const tidy = (p) => p.replace(os.homedir(), 'home');
 const list = (paths) => paths.forEach((p, i) => console.log(`  ${i + 1}. ${tidy(p)}`));
 
 try {
   const intent = await parseIntent(text);
   if (debug) console.log(JSON.stringify(intent));
 
+  if (intent.action === 'git') {
+    const { spawnSync } = await import('node:child_process');
+    const inRepo = spawnSync('git', ['rev-parse', '--is-inside-work-tree'], { stdio: 'ignore' }).status === 0;
+    if (!inRepo) { console.log('This folder is not a git repo.'); process.exit(1); }
+    const r = spawnSync('git', ['--no-pager', ...intent.git], { stdio: 'inherit' });
+    process.exit(r.status ?? 1);
+  }
   if (intent.action === 'pwd') { console.log(process.cwd()); process.exit(0); }
   if (intent.action === 'list') {
-    const { readdirSync } = await import('node:fs');
-    console.log(readdirSync(process.cwd()).filter((n) => !n.startsWith('.')).join('\n'));
+    const { readdirSync, existsSync, statSync } = await import('node:fs');
+    let dir = process.cwd();
+    intent.dir = intent.dir || intent.name; // the AI backup puts the folder in `name`
+    if (intent.dir) {
+      const want = intent.dir.replace(/^~(?=\/|$)/, os.homedir());
+      const tries = [path.resolve(want), path.join(os.homedir(), want)];
+      dir = tries.find((d) => existsSync(d) && statSync(d).isDirectory());
+      if (!dir) { // not a path: look for a folder with that name
+        dir = (await search({ name: intent.dir, type: 'folder' }, 1))[0];
+        if (!dir) { console.log(`Could not find a folder called "${intent.dir}".`); process.exit(1); }
+      }
+    }
+    if (intent.dir) console.log(tidy((await import('node:fs')).realpathSync.native(dir)) + ':');
+    console.log(readdirSync(dir).filter((n) => !n.startsWith('.')).join('\n'));
     process.exit(0);
   }
   const hasSearch = intent.name || intent.kind || intent.within_days || intent.type;
@@ -49,8 +70,34 @@ try {
 
   let files;
   if (hasSearch || intent.kind || intent.within_days) {
-    files = await search(intent);
-    if (!files.length) { console.log('No files found.'); process.exit(0); }
+    const SHOW = 12;
+    files = await search(intent, 1000, { hidden });
+    // Odd phrasing can leave a stray word in front ("gimme gel docs"). Retry without leading words.
+    for (let w = (intent.name || '').split(/\s+/).filter(Boolean); !files.length && w.length > 1;) {
+      w.shift();
+      files = await search({ ...intent, name: w.join(' ') }, 1000, { hidden });
+      if (files.length) intent.name = w.join(' ');
+    }
+    if (!files.length) {
+      console.log('No files found.');
+      if (!hidden) console.log('Hidden folders (like .wrangler or .venv) are skipped. Add --hidden to include them.');
+      process.exit(0);
+    }
+
+    // Too many matches? Offer to narrow down by adding a word.
+    if (intent.action === 'find' && process.stdin.isTTY) {
+      while (files.length > SHOW) {
+        const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+        const more = (await rl.question(`Found ${files.length} matches. Add a word to narrow down (Enter = show top ${SHOW}): `)).trim();
+        rl.close();
+        if (!more) break;
+        const next = await search({ ...intent, name: `${intent.name || ''} ${more}`.trim() }, 1000, { hidden });
+        if (!next.length) { console.log(`Nothing matches "${more}". Try another word.`); continue; }
+        intent.name = `${intent.name || ''} ${more}`.trim();
+        files = next;
+      }
+    }
+    files = files.slice(0, SHOW);
     saveLast(files);
   } else {
     files = loadLast();

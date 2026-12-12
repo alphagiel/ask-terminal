@@ -5,7 +5,7 @@ import path from 'node:path';
 import readline from 'node:readline/promises';
 
 export function resolveDest(dest) {
-  let d = dest.replace(/^~(?=$|\/)/, os.homedir());
+  let d = dest.replace(/^(~|home)(?=$|\/)/, (m) => (m === 'home' && fs.existsSync(path.join(os.homedir(), 'home')) ? m : os.homedir()));
   if (!path.isAbsolute(d)) {
     const fromHome = path.join(os.homedir(), d);
     d = fs.existsSync(fromHome) || !fs.existsSync(path.resolve(d)) ? fromHome : path.resolve(d);
@@ -13,7 +13,7 @@ export function resolveDest(dest) {
   return d;
 }
 
-const tidy = (p) => p.replace(os.homedir(), '~');
+const tidy = (p) => p.replace(os.homedir(), 'home');
 
 export async function transfer(files, dest, mode, { yes = false } = {}) {
   const dir = resolveDest(dest);

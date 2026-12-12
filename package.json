@@ -1,9 +1,10 @@
 {
   "name": "talk-to-terminal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find and move files from your terminal using plain English. Runs on a local LLM (Ollama): free, private, no API key.",
   "type": "module",
   "bin": { "ask": "./src/cli.js" },
+  "scripts": { "test": "node test/run.js" },
   "files": ["src", "shell", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
   "keywords": ["cli", "terminal", "natural-language", "ollama", "local-llm", "file-search", "find", "macos"],
