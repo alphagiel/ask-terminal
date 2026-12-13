@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 
 const run = promisify(execFile);
+const LIMIT_MS = Number(process.env.ASK_SEARCH_TIMEOUT_MS ?? 15000); // stop a runaway search
 const JUNK = new Set(['node_modules', 'site-packages', 'venv', '__pycache__', 'Library', 'dist', 'build', 'Pods']);
 const esc = (s) => s.replace(/["\\]/g, '\\$&');
 
@@ -26,7 +27,7 @@ export async function search({ name, kind, type, within_days }, limit = 15, { hi
     if (kind) parts.push(`kMDItemFSName == "*.${esc(kind)}"c`);
     if (within_days) parts.push(`kMDItemFSContentChangeDate >= $time.today(-${Math.ceil(within_days)})`);
     if (parts.length && !hidden) { // Spotlight does not index hidden folders
-      const { stdout } = await run('mdfind', ['-onlyin', os.homedir(), parts.join(' && ')], { maxBuffer: 1 << 26 });
+      const { stdout } = await run('mdfind', ['-onlyin', os.homedir(), parts.join(' && ')], { maxBuffer: 1 << 26, timeout: LIMIT_MS });
       found = stdout.split('\n');
     }
   } catch { /* fall back to find */ }
@@ -69,8 +70,9 @@ async function slowFind({ words, kind, type, within_days, hidden }) {
   if (type === 'file') args.push('-type', 'f');
   args.push('-print');
   try {
-    return (await run('find', args, { maxBuffer: 1 << 26 })).stdout.split('\n');
+    return (await run('find', args, { maxBuffer: 1 << 26, timeout: LIMIT_MS })).stdout.split('\n');
   } catch (e) {
+    if (e.killed) console.error(`\nSearch took over ${LIMIT_MS / 1000}s, so these results may be incomplete. Try a more specific name.`);
     return (e.stdout || '').split('\n');
   }
 }

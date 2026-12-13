@@ -7,6 +7,7 @@ import { search } from './search.js';
 import { saveLast, loadLast } from './state.js';
 import { transfer } from './mover.js';
 import { pick } from './picker.js';
+import { busy } from './spinner.js';
 import readline from 'node:readline/promises';
 import { statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -17,16 +18,40 @@ const debug = args.includes('--debug');
 const hidden = args.includes('--hidden');
 const text = args.filter((a) => !a.startsWith('--')).join(' ').trim();
 
-if (!text) {
-  console.log(`ask - find and move files in plain English (local AI: ${MODEL})
+const HELP = (p = 'ask ') => `ask - plain English for your terminal (local AI: ${MODEL})
 
-  ask find invoice pdf from last week
-  ask find screenshots from today
-  ask move it to Dev/Ideas/
-  ask move the second one to ~/Desktop
-  ask copy them to backup/
+Find
+  ${p}find invoice pdf from last week
+  ${p}find my repo called nifty-tools
+Go to a folder
+  ${p}cd into Dev/Ideas
+  ${p}go to the nifty-tools repo
+List what is in a folder
+  ${p}list files in Dev/Ideas
+  ${p}what is in this folder
+Make a file or folder
+  ${p}make a file called notes.txt
+  ${p}make a folder called stuff in Dev/Ideas
+Move or copy
+  ${p}move invoice to Dev/Ideas
+  ${p}copy it to ~/Desktop        ("it" = what you just found)
+Open
+  ${p}open it
+  ${p}show it in Finder
+Git (read only)
+  ${p}what changed
+  ${p}what branch am I on
+  ${p}show recent commits
+Where am I
+  ${p}where am I
 
-Flags: --yes (skip confirm)  --hidden (search hidden folders)  --debug (show how it understood you)`);
+Not done yet: deleting files or branches, changing git. Ask and I'll show you how.
+Flags: --yes (skip confirm)  --hidden (search hidden folders)  --debug (show how it understood you)`;
+
+if (args.includes('--help') || !text) {
+  if (!args.includes('--help') && process.stdin.isTTY && process.stdout.isTTY) {
+    await (await import('./repl.js')).runRepl(HELP);
+  } else console.log(HELP());
   process.exit(0);
 }
 
@@ -37,6 +62,26 @@ try {
   const intent = await parseIntent(text);
   if (debug) console.log(JSON.stringify(intent));
 
+  if (intent.action === 'make') {
+    const { existsSync, mkdirSync, writeFileSync, statSync: st } = await import('node:fs');
+    if (!intent.name) { console.log('What should it be called? Try: make a file called notes.txt'); process.exit(1); }
+    if (/[\/\\]/.test(intent.name)) { console.log('Give just a name (no slashes). Say where with "in Dev/Ideas".'); process.exit(1); }
+    let dir = process.cwd();
+    if (intent.dest) {
+      const want = intent.dest.replace(/^~(?=\/|$)/, os.homedir());
+      const tries = [path.resolve(want), path.join(os.homedir(), want)];
+      dir = tries.find((d) => existsSync(d) && st(d).isDirectory());
+      if (!dir) dir = (await search({ name: intent.dest, type: 'folder' }, 1))[0];
+      if (!dir) { console.log(`Could not find a folder called "${intent.dest}".`); process.exit(1); }
+    }
+    const target = path.join(dir, intent.name);
+    if (existsSync(target)) { console.log(`Already exists: ${tidy(target)}. Nothing changed.`); process.exit(1); }
+    if (intent.folder) mkdirSync(target); else writeFileSync(target, '');
+    saveLast([target]);
+    console.log(`Made ${intent.folder ? 'folder' : 'file'}: ${tidy(target)}`);
+    process.exit(0);
+  }
+  if (intent.action === 'cant') { console.log(intent.help); process.exit(0); }
   if (intent.action === 'git') {
     const { spawnSync } = await import('node:child_process');
     const inRepo = spawnSync('git', ['rev-parse', '--is-inside-work-tree'], { stdio: 'ignore' }).status === 0;
@@ -62,20 +107,23 @@ try {
     console.log(readdirSync(dir).filter((n) => !n.startsWith('.')).join('\n'));
     process.exit(0);
   }
-  const hasSearch = intent.name || intent.kind || intent.within_days || intent.type;
+  const hasSearch = intent.exact || intent.name || intent.kind || intent.within_days || intent.type;
   if (intent.action === 'unknown' || (!hasSearch && !intent.previous)) {
     console.log("Didn't get that. Try: ask find invoice pdf, or ask move it to Dev/Ideas/");
     process.exit(1);
   }
 
   let files;
-  if (hasSearch || intent.kind || intent.within_days) {
+  if (intent.exact) {
+    files = [intent.exact];
+    saveLast(files);
+  } else if (hasSearch || intent.kind || intent.within_days) {
     const SHOW = 12;
-    files = await search(intent, 1000, { hidden });
+    files = await busy('searching', () => search(intent, 1000, { hidden }));
     // Odd phrasing can leave a stray word in front ("gimme gel docs"). Retry without leading words.
     for (let w = (intent.name || '').split(/\s+/).filter(Boolean); !files.length && w.length > 1;) {
       w.shift();
-      files = await search({ ...intent, name: w.join(' ') }, 1000, { hidden });
+      files = await busy('searching', () => search({ ...intent, name: w.join(' ') }, 1000, { hidden }));
       if (files.length) intent.name = w.join(' ');
     }
     if (!files.length) {
@@ -91,8 +139,9 @@ try {
         const more = (await rl.question(`Found ${files.length} matches. Add a word to narrow down (Enter = show top ${SHOW}): `)).trim();
         rl.close();
         if (!more) break;
-        const next = await search({ ...intent, name: `${intent.name || ''} ${more}`.trim() }, 1000, { hidden });
-        if (!next.length) { console.log(`Nothing matches "${more}". Try another word.`); continue; }
+        if (['q', 'quit', 'exit', 'cancel'].includes(more.toLowerCase())) process.exit(0);
+        const next = await busy('searching', () => search({ ...intent, name: `${intent.name || ''} ${more}`.trim() }, 1000, { hidden }));
+        if (!next.length) { console.log(`Nothing matches "${more}". Try another word.${more.startsWith('.') && !hidden ? ' (Hidden folders are skipped. Run again with --hidden.)' : ''}`); continue; }
         intent.name = `${intent.name || ''} ${more}`.trim();
         files = next;
       }

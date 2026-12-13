@@ -1,540 +1,620 @@
 [
- {
-  "say": "where is video repro",
-  "job": "find"
- },
- {
-  "say": "whats the location of my tax return",
-  "job": "find"
- },
- {
-  "say": "hey can you find me the quarterly report",
-  "job": "find"
- },
- {
-  "say": "gimme the sales deck",
-  "job": "find"
- },
- {
-  "say": "i'm looking for my lease agreement",
-  "job": "find"
- },
- {
-  "say": "any idea where my thesis is",
-  "job": "find"
- },
- {
-  "say": "locate talk-to-terminal",
-  "job": "find"
- },
- {
-  "say": "search for photos of the trip",
-  "job": "find"
- },
- {
-  "say": "find the design mockups",
-  "job": "find"
- },
- {
-  "say": "where did my downloads go",
-  "job": "find"
- },
- {
-  "say": "find presentation pptx",
-  "job": "find"
- },
- {
-  "say": "got a file named changelog?",
-  "job": "find"
- },
- {
-  "say": "dig up the old invoices",
-  "job": "find"
- },
- {
-  "say": "where can i find the readme",
-  "job": "find"
- },
- {
-  "say": "find nifty tools",
-  "job": "find"
- },
- {
-  "say": "show me my resume",
-  "job": "find"
- },
- {
-  "say": "where is the budget file",
-  "job": "find"
- },
- {
-  "say": "find that zip i downloaded yesterday",
-  "job": "find"
- },
- {
-  "say": "cd nifty-tools",
-  "job": "go"
- },
- {
-  "say": "go to nifty tools",
-  "job": "go"
- },
- {
-  "say": "take me into the ask-files repo",
-  "job": "go"
- },
- {
-  "say": "jump to my study folder",
-  "job": "go"
- },
- {
-  "say": "get me to the langgraph project",
-  "job": "go"
- },
- {
-  "say": "let's go to the frontend folder",
-  "job": "go"
- },
- {
-  "say": "cd into the api directory",
-  "job": "go"
- },
- {
-  "say": "navigate into dev ideas",
-  "job": "go"
- },
- {
-  "say": "head to the downloads folder",
-  "job": "go"
- },
- {
-  "say": "switch into the studies directory",
-  "job": "go"
- },
- {
-  "say": "ls",
-  "job": "list"
- },
- {
-  "say": "what's here",
-  "job": "list"
- },
- {
-  "say": "show me the files in this folder",
-  "job": "list"
- },
- {
-  "say": "list what's in the current directory",
-  "job": "list"
- },
- {
-  "say": "what is in here",
-  "job": "list"
- },
- {
-  "say": "list contents",
-  "job": "list"
- },
- {
-  "say": "show everything in this directory",
-  "job": "list"
- },
- {
-  "say": "whats in this dir",
-  "job": "list"
- },
- {
-  "say": "where am i right now",
-  "job": "pwd"
- },
- {
-  "say": "pwd please",
-  "job": "pwd"
- },
- {
-  "say": "what folder is this",
-  "job": "pwd"
- },
- {
-  "say": "current path",
-  "job": "pwd"
- },
- {
-  "say": "which directory am i in",
-  "job": "pwd"
- },
- {
-  "say": "show my working directory",
-  "job": "pwd"
- },
- {
-  "say": "print the current folder path",
-  "job": "pwd"
- },
- {
-  "say": "what's my location in the terminal",
-  "job": "pwd"
- },
- {
-  "say": "move it to Documents",
-  "job": "move"
- },
- {
-  "say": "put the first one in the archive",
-  "job": "move"
- },
- {
-  "say": "move them to ~/Desktop",
-  "job": "move"
- },
- {
-  "say": "relocate that to downloads",
-  "job": "move"
- },
- {
-  "say": "send it over to backup",
-  "job": "move"
- },
- {
-  "say": "move the invoice to finance",
-  "job": "move"
- },
- {
-  "say": "shift the second one to projects",
-  "job": "move"
- },
- {
-  "say": "please move those into the old folder",
-  "job": "move"
- },
- {
-  "say": "copy it to Desktop",
-  "job": "copy"
- },
- {
-  "say": "make a copy of them in backup",
-  "job": "copy"
- },
- {
-  "say": "copy the second one to Documents",
-  "job": "copy"
- },
- {
-  "say": "duplicate it into downloads",
-  "job": "copy"
- },
- {
-  "say": "copy those to the archive",
-  "job": "copy"
- },
- {
-  "say": "back them up to the other folder",
-  "job": "copy"
- },
- {
-  "say": "open that",
-  "job": "open"
- },
- {
-  "say": "open the second one",
-  "job": "open"
- },
- {
-  "say": "launch it",
-  "job": "open"
- },
- {
-  "say": "open the resume",
-  "job": "open"
- },
- {
-  "say": "can you open the first one",
-  "job": "open"
- },
- {
-  "say": "open that file for me",
-  "job": "open"
- },
- {
-  "say": "show it in finder",
-  "job": "reveal"
- },
- {
-  "say": "reveal that in finder",
-  "job": "reveal"
- },
- {
-  "say": "open the enclosing folder",
-  "job": "reveal"
- },
- {
-  "say": "show me that file in finder",
-  "job": "reveal"
- },
- {
-  "say": "reveal the first one in finder",
-  "job": "reveal"
- },
- {
-  "say": "what's changed",
-  "job": "git_status"
- },
- {
-  "say": "git status please",
-  "job": "git_status"
- },
- {
-  "say": "what have i modified",
-  "job": "git_status"
- },
- {
-  "say": "any changes not committed",
-  "job": "git_status"
- },
- {
-  "say": "do i have uncommitted work",
-  "job": "git_status"
- },
- {
-  "say": "show me what i changed",
-  "job": "git_status"
- },
- {
-  "say": "is the repo clean",
-  "job": "git_status"
- },
- {
-  "say": "which files are modified",
-  "job": "git_status"
- },
- {
-  "say": "which branch am i on",
-  "job": "git_branch"
- },
- {
-  "say": "what's the current git branch",
-  "job": "git_branch"
- },
- {
-  "say": "what branch is this",
-  "job": "git_branch"
- },
- {
-  "say": "tell me the branch i'm on",
-  "job": "git_branch"
- },
- {
-  "say": "current branch name",
-  "job": "git_branch"
- },
- {
-  "say": "show me all my branches",
-  "job": "git_branches"
- },
- {
-  "say": "list all branches",
-  "job": "git_branches"
- },
- {
-  "say": "what branches are there",
-  "job": "git_branches"
- },
- {
-  "say": "git branches",
-  "job": "git_branches"
- },
- {
-  "say": "display all local branches",
-  "job": "git_branches"
- },
- {
-  "say": "show me the last few commits",
-  "job": "git_log"
- },
- {
-  "say": "what's the commit history",
-  "job": "git_log"
- },
- {
-  "say": "git log please",
-  "job": "git_log"
- },
- {
-  "say": "recent commits",
-  "job": "git_log"
- },
- {
-  "say": "show commit history",
-  "job": "git_log"
- },
- {
-  "say": "what was the last commit",
-  "job": "git_last"
- },
- {
-  "say": "show my latest commit",
-  "job": "git_last"
- },
- {
-  "say": "most recent commit details",
-  "job": "git_last"
- },
- {
-  "say": "details on previous commit",
-  "job": "git_last"
- },
- {
-  "say": "what did i commit most recently",
-  "job": "git_last"
- },
- {
-  "say": "show me the diff",
-  "job": "git_diff"
- },
- {
-  "say": "git diff",
-  "job": "git_diff"
- },
- {
-  "say": "what's different from the last commit",
-  "job": "git_diff"
- },
- {
-  "say": "summarize my changes",
-  "job": "git_diff"
- },
- {
-  "say": "how big are my changes",
-  "job": "git_diff"
- },
- {
-  "say": "do i have any stashes",
-  "job": "git_stash"
- },
- {
-  "say": "show the stash",
-  "job": "git_stash"
- },
- {
-  "say": "git stash list please",
-  "job": "git_stash"
- },
- {
-  "say": "anything in my stash",
-  "job": "git_stash"
- },
- {
-  "say": "where does this push",
-  "job": "git_remote"
- },
- {
-  "say": "show me the remote",
-  "job": "git_remote"
- },
- {
-  "say": "what's the origin",
-  "job": "git_remote"
- },
- {
-  "say": "which remote does this use",
-  "job": "git_remote"
- },
- {
-  "say": "git remotes",
-  "job": "git_remote"
- },
- {
-  "say": "find invoice pdf from last week",
-  "job": "find",
-  "expect": {
-   "name": "invoice",
-   "kind": "pdf",
-   "days": 7
+  {
+    "say": "where is video repro",
+    "job": "find"
+  },
+  {
+    "say": "whats the location of my tax return",
+    "job": "find"
+  },
+  {
+    "say": "hey can you find me the quarterly report",
+    "job": "find"
+  },
+  {
+    "say": "gimme the sales deck",
+    "job": "find"
+  },
+  {
+    "say": "i'm looking for my lease agreement",
+    "job": "find"
+  },
+  {
+    "say": "any idea where my thesis is",
+    "job": "find"
+  },
+  {
+    "say": "locate talk-to-terminal",
+    "job": "find"
+  },
+  {
+    "say": "search for photos of the trip",
+    "job": "find"
+  },
+  {
+    "say": "find the design mockups",
+    "job": "find"
+  },
+  {
+    "say": "where did my downloads go",
+    "job": "find"
+  },
+  {
+    "say": "find presentation pptx",
+    "job": "find"
+  },
+  {
+    "say": "got a file named changelog?",
+    "job": "find"
+  },
+  {
+    "say": "dig up the old invoices",
+    "job": "find"
+  },
+  {
+    "say": "where can i find the readme",
+    "job": "find"
+  },
+  {
+    "say": "find nifty tools",
+    "job": "find"
+  },
+  {
+    "say": "show me my resume",
+    "job": "find"
+  },
+  {
+    "say": "where is the budget file",
+    "job": "find"
+  },
+  {
+    "say": "find that zip i downloaded yesterday",
+    "job": "find"
+  },
+  {
+    "say": "cd nifty-tools",
+    "job": "go"
+  },
+  {
+    "say": "go to nifty tools",
+    "job": "go"
+  },
+  {
+    "say": "take me into the ask-files repo",
+    "job": "go"
+  },
+  {
+    "say": "jump to my study folder",
+    "job": "go"
+  },
+  {
+    "say": "get me to the langgraph project",
+    "job": "go"
+  },
+  {
+    "say": "let's go to the frontend folder",
+    "job": "go"
+  },
+  {
+    "say": "cd into the api directory",
+    "job": "go"
+  },
+  {
+    "say": "navigate into dev ideas",
+    "job": "go"
+  },
+  {
+    "say": "head to the downloads folder",
+    "job": "go"
+  },
+  {
+    "say": "switch into the studies directory",
+    "job": "go"
+  },
+  {
+    "say": "ls",
+    "job": "list"
+  },
+  {
+    "say": "what's here",
+    "job": "list"
+  },
+  {
+    "say": "show me the files in this folder",
+    "job": "list"
+  },
+  {
+    "say": "list what's in the current directory",
+    "job": "list"
+  },
+  {
+    "say": "what is in here",
+    "job": "list"
+  },
+  {
+    "say": "list contents",
+    "job": "list"
+  },
+  {
+    "say": "show everything in this directory",
+    "job": "list"
+  },
+  {
+    "say": "whats in this dir",
+    "job": "list"
+  },
+  {
+    "say": "where am i right now",
+    "job": "pwd"
+  },
+  {
+    "say": "pwd please",
+    "job": "pwd"
+  },
+  {
+    "say": "what folder is this",
+    "job": "pwd"
+  },
+  {
+    "say": "current path",
+    "job": "pwd"
+  },
+  {
+    "say": "which directory am i in",
+    "job": "pwd"
+  },
+  {
+    "say": "show my working directory",
+    "job": "pwd"
+  },
+  {
+    "say": "print the current folder path",
+    "job": "pwd"
+  },
+  {
+    "say": "what's my location in the terminal",
+    "job": "pwd"
+  },
+  {
+    "say": "move it to Documents",
+    "job": "move"
+  },
+  {
+    "say": "put the first one in the archive",
+    "job": "move"
+  },
+  {
+    "say": "move them to ~/Desktop",
+    "job": "move"
+  },
+  {
+    "say": "relocate that to downloads",
+    "job": "move"
+  },
+  {
+    "say": "send it over to backup",
+    "job": "move"
+  },
+  {
+    "say": "move the invoice to finance",
+    "job": "move"
+  },
+  {
+    "say": "shift the second one to projects",
+    "job": "move"
+  },
+  {
+    "say": "please move those into the old folder",
+    "job": "move"
+  },
+  {
+    "say": "copy it to Desktop",
+    "job": "copy"
+  },
+  {
+    "say": "make a copy of them in backup",
+    "job": "copy"
+  },
+  {
+    "say": "copy the second one to Documents",
+    "job": "copy"
+  },
+  {
+    "say": "duplicate it into downloads",
+    "job": "copy"
+  },
+  {
+    "say": "copy those to the archive",
+    "job": "copy"
+  },
+  {
+    "say": "back them up to the other folder",
+    "job": "copy"
+  },
+  {
+    "say": "open that",
+    "job": "open"
+  },
+  {
+    "say": "open the second one",
+    "job": "open"
+  },
+  {
+    "say": "launch it",
+    "job": "open"
+  },
+  {
+    "say": "open the resume",
+    "job": "open"
+  },
+  {
+    "say": "can you open the first one",
+    "job": "open"
+  },
+  {
+    "say": "open that file for me",
+    "job": "open"
+  },
+  {
+    "say": "show it in finder",
+    "job": "reveal"
+  },
+  {
+    "say": "reveal that in finder",
+    "job": "reveal"
+  },
+  {
+    "say": "open the enclosing folder",
+    "job": "reveal"
+  },
+  {
+    "say": "show me that file in finder",
+    "job": "reveal"
+  },
+  {
+    "say": "reveal the first one in finder",
+    "job": "reveal"
+  },
+  {
+    "say": "what's changed",
+    "job": "git_status"
+  },
+  {
+    "say": "git status please",
+    "job": "git_status"
+  },
+  {
+    "say": "what have i modified",
+    "job": "git_status"
+  },
+  {
+    "say": "any changes not committed",
+    "job": "git_status"
+  },
+  {
+    "say": "do i have uncommitted work",
+    "job": "git_status"
+  },
+  {
+    "say": "show me what i changed",
+    "job": "git_status"
+  },
+  {
+    "say": "is the repo clean",
+    "job": "git_status"
+  },
+  {
+    "say": "which files are modified",
+    "job": "git_status"
+  },
+  {
+    "say": "which branch am i on",
+    "job": "git_branch"
+  },
+  {
+    "say": "what's the current git branch",
+    "job": "git_branch"
+  },
+  {
+    "say": "what branch is this",
+    "job": "git_branch"
+  },
+  {
+    "say": "tell me the branch i'm on",
+    "job": "git_branch"
+  },
+  {
+    "say": "current branch name",
+    "job": "git_branch"
+  },
+  {
+    "say": "show me all my branches",
+    "job": "git_branches"
+  },
+  {
+    "say": "list all branches",
+    "job": "git_branches"
+  },
+  {
+    "say": "what branches are there",
+    "job": "git_branches"
+  },
+  {
+    "say": "git branches",
+    "job": "git_branches"
+  },
+  {
+    "say": "display all local branches",
+    "job": "git_branches"
+  },
+  {
+    "say": "show me the last few commits",
+    "job": "git_log"
+  },
+  {
+    "say": "what's the commit history",
+    "job": "git_log"
+  },
+  {
+    "say": "git log please",
+    "job": "git_log"
+  },
+  {
+    "say": "recent commits",
+    "job": "git_log"
+  },
+  {
+    "say": "show commit history",
+    "job": "git_log"
+  },
+  {
+    "say": "what was the last commit",
+    "job": "git_last"
+  },
+  {
+    "say": "show my latest commit",
+    "job": "git_last"
+  },
+  {
+    "say": "most recent commit details",
+    "job": "git_last"
+  },
+  {
+    "say": "details on previous commit",
+    "job": "git_last"
+  },
+  {
+    "say": "what did i commit most recently",
+    "job": "git_last"
+  },
+  {
+    "say": "show me the diff",
+    "job": "git_diff"
+  },
+  {
+    "say": "git diff",
+    "job": "git_diff"
+  },
+  {
+    "say": "what's different from the last commit",
+    "job": "git_diff"
+  },
+  {
+    "say": "summarize my changes",
+    "job": "git_diff"
+  },
+  {
+    "say": "how big are my changes",
+    "job": "git_diff"
+  },
+  {
+    "say": "do i have any stashes",
+    "job": "git_stash"
+  },
+  {
+    "say": "show the stash",
+    "job": "git_stash"
+  },
+  {
+    "say": "git stash list please",
+    "job": "git_stash"
+  },
+  {
+    "say": "anything in my stash",
+    "job": "git_stash"
+  },
+  {
+    "say": "where does this push",
+    "job": "git_remote"
+  },
+  {
+    "say": "show me the remote",
+    "job": "git_remote"
+  },
+  {
+    "say": "what's the origin",
+    "job": "git_remote"
+  },
+  {
+    "say": "which remote does this use",
+    "job": "git_remote"
+  },
+  {
+    "say": "git remotes",
+    "job": "git_remote"
+  },
+  {
+    "say": "find invoice pdf from last week",
+    "job": "find",
+    "expect": {
+      "name": "invoice",
+      "kind": "pdf",
+      "days": 7
+    }
+  },
+  {
+    "say": "find screenshots from today",
+    "job": "find",
+    "expect": {
+      "kind": "png",
+      "days": 1
+    }
+  },
+  {
+    "say": "where is video repro",
+    "job": "find",
+    "expect": {
+      "name": "video repro"
+    }
+  },
+  {
+    "say": "cd into nifty-tools",
+    "job": "go",
+    "expect": {
+      "name": "nifty-tools",
+      "type": "folder"
+    }
+  },
+  {
+    "say": "go to the video repro folder",
+    "job": "go",
+    "expect": {
+      "name": "video repro"
+    }
+  },
+  {
+    "say": "find my repo on video repro",
+    "job": "find",
+    "expect": {
+      "name": "video repro",
+      "type": "repo"
+    }
+  },
+  {
+    "say": "find budget xlsx from the last 3 days",
+    "job": "find",
+    "expect": {
+      "name": "budget",
+      "kind": "xlsx",
+      "days": 3
+    }
+  },
+  {
+    "say": "move it to Dev/Ideas/",
+    "job": "move",
+    "expect": {
+      "dest": "Dev/Ideas/",
+      "previous": true
+    }
+  },
+  {
+    "say": "move the second one to ~/Desktop",
+    "job": "move",
+    "expect": {
+      "dest": "~/Desktop",
+      "pick": 2
+    }
+  },
+  {
+    "say": "copy them to backup/",
+    "job": "copy",
+    "expect": {
+      "dest": "backup/"
+    }
+  },
+  {
+    "say": "find resume from yesterday",
+    "job": "find",
+    "expect": {
+      "name": "resume",
+      "days": 2
+    }
+  },
+  {
+    "say": "take me to the studies directory",
+    "job": "go",
+    "expect": {
+      "name": "studies"
+    }
+  },
+  {
+    "say": "nuke every branch besides main",
+    "job": "cant_delete_branches"
+  },
+  {
+    "say": "can you remove stale branches",
+    "job": "cant_delete_branches"
+  },
+  {
+    "say": "erase the old invoice pdf",
+    "job": "cant_delete_files"
+  },
+  {
+    "say": "please delete my resume",
+    "job": "cant_delete_files"
+  },
+  {
+    "say": "save my work to git",
+    "job": "cant_git_change"
+  },
+  {
+    "say": "upload my commits",
+    "job": "cant_git_change"
+  },
+  {
+    "say": "hey",
+    "job": "cant_chat"
+  },
+  {
+    "say": "hello there",
+    "job": "cant_chat"
+  },
+  {
+    "say": "cheers",
+    "job": "cant_chat"
+  },
+  {
+    "say": "whats the weather like",
+    "job": "cant_chat"
+  },
+  {
+    "say": "are you a robot",
+    "job": "cant_chat"
+  },
+  {
+    "say": "qwerty",
+    "job": "cant_chat"
+  },
+  {
+    "say": "what are you",
+    "job": "cant_chat"
+  },
+  {
+    "say": "sing me a song",
+    "job": "cant_chat"
+  },
+  {
+    "say": "lets make a file named todo.txt",
+    "job": "make"
+  },
+  {
+    "say": "create a folder for taxes",
+    "job": "make"
+  },
+  {
+    "say": "make a new directory called backups in Documents",
+    "job": "make"
+  },
+  {
+    "say": "move budget into Documents",
+    "job": "move"
+  },
+  {
+    "say": "relocate the resume to Desktop",
+    "job": "move"
+  },
+  {
+    "say": "put taxes in the archive folder",
+    "job": "move"
   }
- },
- {
-  "say": "find screenshots from today",
-  "job": "find",
-  "expect": {
-   "kind": "png",
-   "days": 1
-  }
- },
- {
-  "say": "where is video repro",
-  "job": "find",
-  "expect": {
-   "name": "video repro"
-  }
- },
- {
-  "say": "cd into nifty-tools",
-  "job": "go",
-  "expect": {
-   "name": "nifty-tools",
-   "type": "folder"
-  }
- },
- {
-  "say": "go to the video repro folder",
-  "job": "go",
-  "expect": {
-   "name": "video repro"
-  }
- },
- {
-  "say": "find my repo on video repro",
-  "job": "find",
-  "expect": {
-   "name": "video repro",
-   "type": "repo"
-  }
- },
- {
-  "say": "find budget xlsx from the last 3 days",
-  "job": "find",
-  "expect": {
-   "name": "budget",
-   "kind": "xlsx",
-   "days": 3
-  }
- },
- {
-  "say": "move it to Dev/Ideas/",
-  "job": "move",
-  "expect": {
-   "dest": "Dev/Ideas/",
-   "previous": true
-  }
- },
- {
-  "say": "move the second one to ~/Desktop",
-  "job": "move",
-  "expect": {
-   "dest": "~/Desktop",
-   "pick": 2
-  }
- },
- {
-  "say": "copy them to backup/",
-  "job": "copy",
-  "expect": {
-   "dest": "backup/"
-  }
- },
- {
-  "say": "find resume from yesterday",
-  "job": "find",
-  "expect": {
-   "name": "resume",
-   "days": 2
-  }
- },
- {
-  "say": "take me to the studies directory",
-  "job": "go",
-  "expect": {
-   "name": "studies"
-  }
- }
 ]
