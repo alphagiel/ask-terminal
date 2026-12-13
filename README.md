@@ -3,9 +3,9 @@
 **Your terminal, in plain English. Find, go to, list, make, move, copy and open files, and check git, just by typing what you want.**
 
 ```
-$ ask find my repo on video repro
-Found: ~/Dev/Ideas/video-repro
-~/Dev/Ideas/video-repro  (↑/↓ move, enter select, q quit)
+$ ask find my repo on todo app
+Found: ~/Projects/Apps/todo-app
+~/Projects/Apps/todo-app  (↑/↓ move, enter select, q quit)
 ❯ Go there (cd)
   Copy path
   Open
@@ -15,10 +15,6 @@ Found: ~/Dev/Ideas/video-repro
 ```
 
 No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git branch -vv`. It runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac.
-
-![ask-terminal demo](https://raw.githubusercontent.com/alphagiel/ask-terminal/main/docs/demo.gif)
-
-[Watch it in full quality](https://github.com/alphagiel/ask-terminal/blob/main/docs/demo.mp4)
 
 [![npm](https://img.shields.io/npm/v/ask-terminal)](https://www.npmjs.com/package/ask-terminal)
 [![license](https://img.shields.io/npm/l/ask-terminal)](LICENSE)
@@ -65,8 +61,8 @@ Type `ask` by itself and you're in. Just type what you want, no need to say `ask
 $ ask
 🐕  I'll help you with your terminal needs.
 
-🐕 ask ❯ find nifty
-🐕 ask ❯ make a folder called stuff in Dev/Ideas
+🐕 ask ❯ find demo
+🐕 ask ❯ make a folder called stuff in Projects/Apps
 🐕 ask ❯ clear
 ```
 
@@ -79,17 +75,17 @@ $ ask
 
 | You type | What happens |
 | --- | --- |
-| `ask find my repo on video repro` | Finds the git project, shows a picker |
+| `ask find my repo on todo app` | Finds the git project, shows a picker |
 | `ask find invoice pdf from last week` | Filters by name, type and date |
 | `ask find screenshots from today` | Recent files only |
-| `ask move it to Dev/Ideas/` | Moves your last result (with a preview) |
+| `ask move it to Projects/Apps/` | Moves your last result (with a preview) |
 | `ask move the second one to ~/Desktop` | Picks one from the last list |
 | `ask copy them to backup/` | Copies all of the last results |
-| `ask cd into Dev/Ideas` | Goes to that folder (needs the zsh line above) |
-| `ask list files in Dev/Ideas` | Lists that folder |
+| `ask cd into Projects/Apps` | Goes to that folder (needs the zsh line above) |
+| `ask list files in Projects/Apps` | Lists that folder |
 | `ask make a file called notes.txt` | Creates it (never overwrites) |
-| `ask make a folder called stuff in Dev/Ideas` | Creates it where you say |
-| `ask move invoice to Dev/Ideas` | Finds it, then moves it |
+| `ask make a folder called stuff in Projects/Apps` | Creates it where you say |
+| `ask move invoice to Projects/Apps` | Finds it, then moves it |
 | `ask open it` / `ask show it in Finder` | Opens your last result |
 | `ask whats my current directory` | Prints the folder |
 | `ask what changed` | Git status |
@@ -160,6 +156,28 @@ export ASK_MODEL=your-model-name   # any small chat model you've pulled
 **"Go there (cd)" only copies a `cd` command.** Add the `source` line from the setup section to `~/.zshrc`, then open a new tab.
 
 **First request is slow.** Ollama loads the model on first use. After that it's quicker.
+
+### Tip: make `cd` ignore upper/lower case
+
+zsh is picky: `cd DEv` fails, only `cd Dev` works. This is plain zsh, not `ask`. To fix it, add this to `~/.zshrc`, then open a new tab.
+
+Tab fixes the case (`cd dev` + Tab becomes `cd Dev/`):
+
+```zsh
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+```
+
+Or make `cd DEv` just work (only when exactly one folder matches):
+
+```zsh
+cd() {
+  builtin cd "$@" 2>/dev/null && return
+  setopt localoptions extendedglob
+  local m=( (#i)${~1}(N/) )
+  (( $#m == 1 )) && builtin cd "$m" || builtin cd "$@"
+}
+```
 
 ---
 

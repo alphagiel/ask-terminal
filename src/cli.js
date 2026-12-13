@@ -22,18 +22,18 @@ const HELP = (p = 'ask ') => `ask - plain English for your terminal (local AI: $
 
 Find
   ${p}find invoice pdf from last week
-  ${p}find my repo called nifty-tools
+  ${p}find my repo called demo-app
 Go to a folder
-  ${p}cd into Dev/Ideas
-  ${p}go to the nifty-tools repo
+  ${p}cd into Projects/Apps
+  ${p}go to the demo-app repo
 List what is in a folder
-  ${p}list files in Dev/Ideas
+  ${p}list files in Projects/Apps
   ${p}what is in this folder
 Make a file or folder
   ${p}make a file called notes.txt
-  ${p}make a folder called stuff in Dev/Ideas
+  ${p}make a folder called stuff in Projects/Apps
 Move or copy
-  ${p}move invoice to Dev/Ideas
+  ${p}move invoice to Projects/Apps
   ${p}copy it to ~/Desktop        ("it" = what you just found)
 Open
   ${p}open it
@@ -65,7 +65,7 @@ try {
   if (intent.action === 'make') {
     const { existsSync, mkdirSync, writeFileSync, statSync: st } = await import('node:fs');
     if (!intent.name) { console.log('What should it be called? Try: make a file called notes.txt'); process.exit(1); }
-    if (/[\/\\]/.test(intent.name)) { console.log('Give just a name (no slashes). Say where with "in Dev/Ideas".'); process.exit(1); }
+    if (/[\/\\]/.test(intent.name)) { console.log('Give just a name (no slashes). Say where with "in Projects/Apps".'); process.exit(1); }
     let dir = process.cwd();
     if (intent.dest) {
       const want = intent.dest.replace(/^~(?=\/|$)/, os.homedir());
@@ -109,7 +109,7 @@ try {
   }
   const hasSearch = intent.exact || intent.name || intent.kind || intent.within_days || intent.type;
   if (intent.action === 'unknown' || (!hasSearch && !intent.previous)) {
-    console.log("Didn't get that. Try: ask find invoice pdf, or ask move it to Dev/Ideas/");
+    console.log("Didn't get that. Try: ask find invoice pdf, or ask move it to Projects/Apps/");
     process.exit(1);
   }
 
@@ -210,7 +210,7 @@ try {
     process.exit(0);
   }
 
-  if (!intent.dest) { console.log('Move it where? Add a folder, e.g. "to Dev/Ideas/".'); process.exit(1); }
+  if (!intent.dest) { console.log('Move it where? Add a folder, e.g. "to Projects/Apps/".'); process.exit(1); }
   const moved = await transfer(chosen, intent.dest, intent.action, { yes });
   if (moved) saveLast(moved);
 } catch (e) {

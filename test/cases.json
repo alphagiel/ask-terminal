@@ -1,6 +1,6 @@
 [
   {
-    "say": "where is video repro",
+    "say": "where is todo app",
     "job": "find"
   },
   {
@@ -56,7 +56,7 @@
     "job": "find"
   },
   {
-    "say": "find nifty tools",
+    "say": "find demo app",
     "job": "find"
   },
   {
@@ -72,15 +72,15 @@
     "job": "find"
   },
   {
-    "say": "cd nifty-tools",
+    "say": "cd demo-app",
     "job": "go"
   },
   {
-    "say": "go to nifty tools",
+    "say": "go to demo app",
     "job": "go"
   },
   {
-    "say": "take me into the ask-files repo",
+    "say": "take me into the notes-app repo",
     "job": "go"
   },
   {
@@ -108,7 +108,7 @@
     "job": "go"
   },
   {
-    "say": "switch into the studies directory",
+    "say": "switch into the archive directory",
     "job": "go"
   },
   {
@@ -461,32 +461,32 @@
     }
   },
   {
-    "say": "where is video repro",
+    "say": "where is todo app",
     "job": "find",
     "expect": {
-      "name": "video repro"
+      "name": "todo app"
     }
   },
   {
-    "say": "cd into nifty-tools",
+    "say": "cd into demo-app",
     "job": "go",
     "expect": {
-      "name": "nifty-tools",
+      "name": "demo-app",
       "type": "folder"
     }
   },
   {
-    "say": "go to the video repro folder",
+    "say": "go to the todo app folder",
     "job": "go",
     "expect": {
-      "name": "video repro"
+      "name": "todo app"
     }
   },
   {
-    "say": "find my repo on video repro",
+    "say": "find my repo on todo app",
     "job": "find",
     "expect": {
-      "name": "video repro",
+      "name": "todo app",
       "type": "repo"
     }
   },
@@ -500,10 +500,10 @@
     }
   },
   {
-    "say": "move it to Dev/Ideas/",
+    "say": "move it to Projects/Apps/",
     "job": "move",
     "expect": {
-      "dest": "Dev/Ideas/",
+      "dest": "Projects/Apps/",
       "previous": true
     }
   },
@@ -531,10 +531,10 @@
     }
   },
   {
-    "say": "take me to the studies directory",
+    "say": "take me to the archive directory",
     "job": "go",
     "expect": {
-      "name": "studies"
+      "name": "archive"
     }
   },
   {

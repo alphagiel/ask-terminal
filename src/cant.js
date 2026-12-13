@@ -2,7 +2,7 @@
 export const CANT = {
   cant_chat: `I'm not much for small talk, but I can help with your terminal. Try:
   ask find invoice pdf from last week
-  ask move it to Dev/Ideas/
+  ask move it to Projects/Apps/
   ask what changed
   ask where am I`,
   cant_delete_branches: `Deleting branches isn't something I do yet. Here's how, from inside the repo:

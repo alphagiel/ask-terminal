@@ -37,7 +37,7 @@ const LABEL = {
 };
 
 
-// "make a file called notes.txt in Dev/Ideas" -> { name, folder, dest }. Keeps your capital letters.
+// "make a file called notes.txt in Projects/Apps" -> { name, folder, dest }. Keeps your capital letters.
 const MAKE_SKIP = new Set(`make create new a an the file folder directory dir empty please lets let's let us just touch mkdir called named name for my`.split(/\s+/));
 function buildMake(text) {
   let src = text.trim();
@@ -55,7 +55,7 @@ function build0(job, text) {
   if (CANT[job]) return { action: 'cant', help: CANT[job] };
   if (GIT[job]) return normalize({ action: 'git', git: GIT[job] });
   if (job === 'pwd') return normalize({ action: job });
-  if (job === 'list') return normalize({ action: job, dir: extract(text).name }); // "list files in Dev/Ideas"
+  if (job === 'list') return normalize({ action: job, dir: extract(text).name }); // "list files in Projects/Apps"
   const moving = job === 'move' || job === 'copy';
   const x = extract(text, { splitDest: moving });
   const base = { name: x.name, type: x.type, kind: x.kind, within_days: x.days, pick: x.pick };
