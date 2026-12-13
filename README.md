@@ -1,6 +1,6 @@
-# talk-to-terminal
+# ask-terminal
 
-**Find and move files from any folder, just by typing what you want.**
+**Your terminal, in plain English. Find, go to, list, make, move, copy and open files, and check git, just by typing what you want.**
 
 ```
 $ ask find my repo on video repro
@@ -14,10 +14,14 @@ Found: ~/Dev/Ideas/video-repro
   Done
 ```
 
-No flags to remember. No `find . -name ... -mtime ...`. It runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac.
+No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git branch -vv`. It runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac.
 
-[![npm](https://img.shields.io/npm/v/talk-to-terminal)](https://www.npmjs.com/package/talk-to-terminal)
-[![license](https://img.shields.io/npm/l/talk-to-terminal)](LICENSE)
+![ask-terminal demo](https://raw.githubusercontent.com/alphagiel/ask-terminal/main/docs/demo.gif)
+
+[Watch it in full quality](https://github.com/alphagiel/ask-terminal/blob/main/docs/demo.mp4)
+
+[![npm](https://img.shields.io/npm/v/ask-terminal)](https://www.npmjs.com/package/ask-terminal)
+[![license](https://img.shields.io/npm/l/ask-terminal)](LICENSE)
 
 ---
 
@@ -33,7 +37,7 @@ ollama pull qwen2.5vl:3b
 ollama pull nomic-embed-text
 
 # 2. install
-npm install -g talk-to-terminal
+npm install -g ask-terminal
 
 # 3. try it, from any folder
 ask find invoice pdf from last week
@@ -46,10 +50,28 @@ That's it. Make sure Ollama is running (the menu bar app, or `ollama serve`).
 A program can't change your terminal's folder by itself. Add one line to `~/.zshrc` and it can:
 
 ```bash
-source "$(npm root -g)/talk-to-terminal/shell/ask.zsh"
+source "$(npm root -g)/ask-terminal/shell/ask.zsh"
 ```
 
 Open a new tab. Now picking **Go there (cd)** takes you right there.
+
+---
+
+## Stay inside it
+
+Type `ask` by itself and you're in. Just type what you want, no need to say `ask` every time.
+
+```
+$ ask
+🐕  I'll help you with your terminal needs.
+
+🐕 ask ❯ find nifty
+🐕 ask ❯ make a folder called stuff in Dev/Ideas
+🐕 ask ❯ clear
+```
+
+- `help` shows examples. `clear` wipes the screen. `q` leaves.
+- A little spinner shows while it thinks and searches.
 
 ---
 
@@ -63,10 +85,18 @@ Open a new tab. Now picking **Go there (cd)** takes you right there.
 | `ask move it to Dev/Ideas/` | Moves your last result (with a preview) |
 | `ask move the second one to ~/Desktop` | Picks one from the last list |
 | `ask copy them to backup/` | Copies all of the last results |
+| `ask cd into Dev/Ideas` | Goes to that folder (needs the zsh line above) |
+| `ask list files in Dev/Ideas` | Lists that folder |
+| `ask make a file called notes.txt` | Creates it (never overwrites) |
+| `ask make a folder called stuff in Dev/Ideas` | Creates it where you say |
+| `ask move invoice to Dev/Ideas` | Finds it, then moves it |
+| `ask open it` / `ask show it in Finder` | Opens your last result |
 | `ask whats my current directory` | Prints the folder |
-| `ask what is in this folder` | Lists it |
+| `ask what changed` | Git status |
+| `ask what branch am I on` | Current branch |
+| `ask show recent commits` | Last 10 commits |
 
-Say **"it"**, **"them"**, or **"the second one"** to act on what you just found.
+Say **"it"**, **"them"**, or **"the second one"** to act on what you just found. Real paths work too: `ask cd into ~/Dev` or `ask move ~/a.txt to ~/b`.
 
 It searches your whole home folder. It understands "repo", "folder" and "file", plus file types like pdf, png and md.
 
@@ -77,14 +107,15 @@ It searches your whole home folder. It understands "repo", "folder" and "file", 
 - **The AI never touches your files.** It only turns your sentence into a small form: action, name, folder. Plain code does the searching and moving.
 - **Preview first.** Moves and copies show exactly what will happen and wait for `y`.
 - **Never overwrites.** If a file already exists at the destination, it's skipped.
-- **Vague request? It does nothing** and tells you so.
+- **Vague request? It asks you** what you meant, or does nothing.
+- **Things it doesn't do yet** (deleting files or branches, commit, push, pull) get a friendly "not yet" and the steps to do it yourself.
 - **Skips junk.** Hidden folders, `node_modules`, `site-packages`, `Library` and friends never show up in results.
 
 ---
 
 ## Why local?
 
-| | talk-to-terminal | Cloud AI tools |
+| | ask-terminal | Cloud AI tools |
 | --- | --- | --- |
 | Cost | Free | Pay per request |
 | Privacy | File names stay on your Mac | Sent to a server |
@@ -101,6 +132,7 @@ Trade-off: a small local model is less clever than a big cloud one. Plain phrasi
 - **`--yes`** skips the confirm on move and copy.
 - **`--hidden`** also searches hidden folders like `.config` and `.wrangler` (skipped by default).
 - **`--debug`** prints what the AI understood.
+- Searches stop after 15 seconds and say so. Change it with `ASK_SEARCH_TIMEOUT_MS`.
 - In zsh, put quotes around anything with `?` or `*`.
 
 ## Settings
@@ -109,6 +141,7 @@ Trade-off: a small local model is less clever than a big cloud one. Plain phrasi
 | --- | --- | --- |
 | `ASK_MODEL` | `qwen2.5vl:3b` | Which Ollama model to use |
 | `ASK_OLLAMA_URL` | `http://localhost:11434` | Where Ollama is running |
+| `ASK_SEARCH_TIMEOUT_MS` | `15000` | How long a search can run |
 
 ```bash
 export ASK_MODEL=your-model-name   # any small chat model you've pulled
@@ -137,7 +170,7 @@ export ASK_MODEL=your-model-name   # any small chat model you've pulled
 3. The tool searches with Spotlight (falls back to `find`), ranks the closest name matches first, and shows a picker.
 4. Your last results are saved to `~/.ask-files/last.json`, so "it" works on the next command.
 
-About 350 lines of JavaScript with zero dependencies. Easy to read: it's all in `src/`.
+Small JavaScript with zero dependencies. Easy to read: it's all in `src/`.
 
 ---
 
@@ -149,7 +182,7 @@ About 350 lines of JavaScript with zero dependencies. Easy to read: it's all in 
 
 ## Contributing
 
-Issues and PRs welcome. Ideas: Linux support, bash and fish helpers, more actions (rename, trash, zip), a setup command that picks a model for you.
+Issues and PRs welcome. Ideas: Linux support, bash and fish helpers, more actions (rename, delete, zip, git changes), a setup command that picks a model for you.
 
 ## License
 

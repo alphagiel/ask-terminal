@@ -6,8 +6,13 @@ export function pick(title, options) {
     const out = process.stderr;
     let i = 0;
     const draw = (first) => {
-      if (!first) out.write(`\x1b[${options.length + 1}A`);
-      out.write(`\x1b[2K${title}  (↑/↓ move, enter select, q quit)\n`);
+      // A line longer than the terminal wraps, so count real screen rows, not lines.
+      const cols = out.columns || 80;
+      const head = `${title}  (↑/↓ move, enter select, q quit)`;
+      const rows = (t) => Math.max(1, Math.ceil(t.length / cols));
+      const total = rows(head) + options.reduce((n, o) => n + rows('  ' + o), 0);
+      if (!first) out.write(`\x1b[${total}A\x1b[J`);
+      out.write(`${head}\n`);
       options.forEach((o, n) => out.write(`\x1b[2K${n === i ? '\x1b[36m❯ ' + o + '\x1b[0m' : '  ' + o}\n`));
     };
     readline.emitKeypressEvents(process.stdin);

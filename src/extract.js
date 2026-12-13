@@ -6,7 +6,7 @@ const STOP = new Set(`a an the my me i we you your our please pls can could woul
   find show list search look looking locate where wheres is are was were am hunt track pull up out down over back there here
   go cd take bring get gimme give need want switch navigate jump hop head step change directory dir folder folders repo repos
   repository project projects codebase file files called named name named about with of for to into onto in on at from by under
-  and or but if what which whos who whose how open reveal launch view move copy put send relocate transfer duplicate clone make
+  ls ll la and or but if what which whos who whose how open reveal launch view move copy put send relocate transfer duplicate clone make
   drop shift file stuff everything all every this help helps helping lemme let lets let's us just kindly hey hi hello yo ok okay so then also quickly real quick`.split(/\s+/));
 
 const TIME = [

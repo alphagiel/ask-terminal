@@ -1,6 +1,6 @@
 {
-  "name": "talk-to-terminal",
-  "version": "0.2.0",
+  "name": "ask-terminal",
+  "version": "0.3.0",
   "description": "Find and move files from your terminal using plain English. Runs on a local LLM (Ollama): free, private, no API key.",
   "type": "module",
   "bin": { "ask": "./src/cli.js" },
@@ -8,8 +8,8 @@
   "files": ["src", "shell", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
   "keywords": ["cli", "terminal", "natural-language", "ollama", "local-llm", "file-search", "find", "macos"],
-  "repository": { "type": "git", "url": "git+https://github.com/alphagiel/talk-to-terminal.git" },
-  "homepage": "https://github.com/alphagiel/talk-to-terminal#readme",
-  "bugs": { "url": "https://github.com/alphagiel/talk-to-terminal/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/alphagiel/ask-terminal.git" },
+  "homepage": "https://github.com/alphagiel/ask-terminal#readme",
+  "bugs": { "url": "https://github.com/alphagiel/ask-terminal/issues" },
   "license": "MIT"
 }
