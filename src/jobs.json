@@ -42,7 +42,15 @@
       "what's the location of {n}",
       "find the {n} pdf",
       "I'm looking for {n}",
-      "which folder has {n}"
+      "which folder has {n}",
+      "find my {n} repo",
+      "find the {n} repo",
+      "where is my {n} repo",
+      "locate the {n} project folder",
+      "find my repo on {n}",
+      "search for my {n} repo",
+      "where did I put the {n} repo",
+      "find the {n} project"
     ],
     "go": [
       "cd into {n}",

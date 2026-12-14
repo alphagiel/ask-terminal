@@ -616,5 +616,17 @@
   {
     "say": "put taxes in the archive folder",
     "job": "move"
+  },
+  {
+    "say": "find my pancake repo",
+    "job": "find"
+  },
+  {
+    "say": "find my repo on video repro",
+    "job": "find"
+  },
+  {
+    "say": "where is my notes app repo",
+    "job": "find"
   }
 ]
