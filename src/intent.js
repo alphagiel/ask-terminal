@@ -6,6 +6,8 @@ import { parseIntent as askModel, normalize } from './llm.js';
 import { pick } from './picker.js';
 import { busy } from './spinner.js';
 import { CANT, CANT_LABEL } from './cant.js';
+import { isOpenQuestion } from './answer.js';
+import { buildRun } from './run.js';
 import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -76,6 +78,10 @@ export function build(job, text) {
 }
 
 export async function parseIntent(text) {
+  const run = buildRun(text);
+  if (run) return run;
+  const open = { action: 'answer', question: text };
+  if (isOpenQuestion(text)) return open;
   let r;
   try { r = await busy('thinking', () => route(text)); }
   catch {
@@ -83,10 +89,11 @@ export async function parseIntent(text) {
     return busy('thinking', () => askModel(text));
   }
   if (process.env.ASK_DEBUG_ROUTE) console.error(JSON.stringify({ job: r.job, score: +r.score.toFixed(3), gap: +r.gap.toFixed(3) }));
-  if (r.confident) return build(r.job, text);
+  if (r.confident) return r.job === 'cant_chat' ? open : build(r.job, text);
   if (!process.stdin.isTTY) return busy('thinking', () => askModel(text)); // can't ask a person, so use the AI backup
   const top = r.ranked.slice(0, 3);
-  const i = await pick("Not sure what you meant. Did you mean:", [...top.map((t) => LABEL[t.job]), 'Cancel']);
-  if (i < 0 || i === top.length) process.exit(0);
+  const i = await pick("Not sure what you meant. Did you mean:", [...top.map((t) => LABEL[t.job]), 'Just answer my question', 'Cancel']);
+  if (i < 0 || i > top.length) process.exit(0);
+  if (i === top.length) return open;
   return build(top[i].job, text);
 }
