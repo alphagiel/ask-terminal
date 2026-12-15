@@ -23,7 +23,10 @@ export async function runRepl(help) {
     if (QUIT.includes(line.toLowerCase())) return;
     if (['clear', 'cls'].includes(line.toLowerCase())) { process.stdout.write('\x1b[2J\x1b[3J\x1b[H'); banner(); continue; }
     if (line.toLowerCase() === 'help') { console.log(helpText); continue; }
+    const ignore = () => {}; // Ctrl+C in a running script should not leave ask
+    process.on('SIGINT', ignore);
     spawnSync(process.execPath, [CLI, ...line.split(/\s+/)], { stdio: 'inherit', env: process.env });
+    setImmediate(() => process.off('SIGINT', ignore));
     // "Go there (cd)" asked the shell to change folder: leave so it can.
     const f = process.env.ASK_CD_FILE;
     if (f) { try { if (readFileSync(f, 'utf8').trim()) return; } catch { /* nothing written */ } }

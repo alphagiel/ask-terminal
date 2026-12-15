@@ -14,7 +14,7 @@ Found: ~/Projects/Apps/todo-app
   Done
 ```
 
-No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git branch -vv`. It runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac.
+No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git branch -vv`. It runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac, unless you turn on Claude for open questions.
 
 [![npm](https://img.shields.io/npm/v/ask-terminal)](https://www.npmjs.com/package/ask-terminal)
 [![license](https://img.shields.io/npm/l/ask-terminal)](LICENSE)
@@ -88,6 +88,8 @@ $ ask
 | `ask move invoice to Projects/Apps` | Finds it, then moves it |
 | `ask open it` / `ask show it in Finder` | Opens your last result |
 | `ask whats my current directory` | Prints the folder |
+| `ask run dev on port 3001` | Runs that script from `package.json` (asks first) |
+| `ask how do I free up port 3000` | Answers with the local model (runs nothing) |
 | `ask what changed` | Git status |
 | `ask what branch am I on` | Current branch |
 | `ask show recent commits` | Last 10 commits |
@@ -135,6 +137,7 @@ Trade-off: a small local model is less clever than a big cloud one. Plain phrasi
 
 | Variable | Default | What it does |
 | --- | --- | --- |
+| `ASK_ANSWER` | off | Set to `claude` to answer open questions with your Claude subscription. The question leaves your Mac and counts against your plan |
 | `ASK_MODEL` | `qwen2.5vl:3b` | Which Ollama model to use |
 | `ASK_OLLAMA_URL` | `http://localhost:11434` | Where Ollama is running |
 | `ASK_SEARCH_TIMEOUT_MS` | `15000` | How long a search can run |

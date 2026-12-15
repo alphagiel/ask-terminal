@@ -7,6 +7,8 @@ import { search } from './search.js';
 import { saveLast, loadLast } from './state.js';
 import { transfer } from './mover.js';
 import { pick } from './picker.js';
+import { answer } from './answer.js';
+import { runScript } from './run.js';
 import { busy } from './spinner.js';
 import readline from 'node:readline/promises';
 import { statSync, writeFileSync } from 'node:fs';
@@ -38,6 +40,10 @@ Move or copy
 Open
   ${p}open it
   ${p}show it in Finder
+Run a project script
+  ${p}run dev on port 3001
+Ask a question (answers only, runs nothing)
+  ${p}how do I free up port 3000
 Git (read only)
   ${p}what changed
   ${p}what branch am I on
@@ -81,6 +87,11 @@ try {
     console.log(`Made ${intent.folder ? 'folder' : 'file'}: ${tidy(target)}`);
     process.exit(0);
   }
+  if (intent.action === 'answer') {
+    console.log(await busy('thinking', () => answer(intent.question)));
+    process.exit(0);
+  }
+  if (intent.action === 'run') process.exit(await runScript(intent, { yes }));
   if (intent.action === 'cant') { console.log(intent.help); process.exit(0); }
   if (intent.action === 'git') {
     const { spawnSync } = await import('node:child_process');
