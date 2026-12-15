@@ -2,6 +2,8 @@
 
 **Your terminal, in plain English. Find, go to, list, make, move, copy and open files, and check git, just by typing what you want.**
 
+![ask-terminal demo: finding a PDF, finding a project, checking the branch](https://raw.githubusercontent.com/alphagiel/ask-terminal/main/assets/demo.gif)
+
 ```
 $ ask find my repo on todo app
 Found: ~/Projects/Apps/todo-app

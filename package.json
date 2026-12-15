@@ -1,6 +1,6 @@
 {
   "name": "ask-terminal",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Find and move files from your terminal using plain English. Runs on a local LLM (Ollama): free, private, no API key.",
   "type": "module",
   "bin": { "ask": "./src/cli.js" },
