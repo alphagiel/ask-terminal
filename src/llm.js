@@ -1,6 +1,9 @@
 // Turns a plain-English request into a small JSON "intent" using local Ollama.
+import { askClaude } from './claude.js';
+import { loadConfig, usesClaude } from './config.js';
+
 const OLLAMA = process.env.ASK_OLLAMA_URL || 'http://localhost:11434';
-export const MODEL = process.env.ASK_MODEL || 'qwen2.5vl:3b';
+export const MODEL = process.env.ASK_MODEL || loadConfig().model || 'qwen2.5vl:3b';
 
 const SYSTEM = `You turn a file request into JSON. Reply with JSON only.
 Fields:
@@ -23,7 +26,18 @@ Examples:
 "move the second one to ~/Desktop" -> {"action":"move","name":null,"kind":null,"within_days":null,"dest":"~/Desktop","previous":true,"pick":2}
 "copy them to backup/" -> {"action":"copy","name":null,"kind":null,"within_days":null,"dest":"backup/","previous":true,"pick":"all"}`;
 
+// Claude mode: same job, same JSON form, no Ollama.
+async function parseWithClaude(text) {
+  let out;
+  try { out = await askClaude(text, SYSTEM); }
+  catch (e) { throw new Error(`Claude is not available (${e.message}). Run: ask --setup`); }
+  const json = out.match(/\{[\s\S]*\}/);
+  try { return normalize(JSON.parse(json ? json[0] : out)); }
+  catch { throw new Error('Could not understand that. Try rephrasing.'); }
+}
+
 export async function parseIntent(text) {
+  if (usesClaude()) return parseWithClaude(text);
   let res;
   try {
     res = await fetch(`${OLLAMA}/api/chat`, {

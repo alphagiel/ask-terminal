@@ -1,4 +1,4 @@
-// Optional: answer open questions with your Claude subscription (ASK_ANSWER=claude).
+// Claude subscription backend (ASK_BRAIN=claude, or ASK_ANSWER=claude for open questions only).
 // Subscription login only. API keys are removed first, so it can't bill API credits.
 import { execFile } from 'node:child_process';
 import os from 'node:os';
@@ -17,8 +17,17 @@ const run = (args, input) => new Promise((resolve, reject) => {
 // user settings are skipped so an apiKeyHelper or env block can't switch the billing
 const ISOLATED = ['--setting-sources', ''];
 
+// null when ready, otherwise a short reason
+export async function claudeReady() {
+  try {
+    const status = JSON.parse(await run([...ISOLATED, 'auth', 'status']));
+    if (status.authMethod !== 'claude.ai' || !status.subscriptionType) return 'not logged in with a subscription';
+    return null;
+  } catch { return 'the claude command was not found or did not answer'; }
+}
+
 export async function askClaude(question, system) {
-  const status = JSON.parse(await run([...ISOLATED, 'auth', 'status']));
-  if (status.authMethod !== 'claude.ai' || !status.subscriptionType) throw new Error('not logged in with a subscription');
+  const why = await claudeReady();
+  if (why) throw new Error(why);
   return run(['-p', ...ISOLATED, '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--system-prompt', system], question);
 }

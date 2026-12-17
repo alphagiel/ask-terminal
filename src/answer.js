@@ -2,6 +2,7 @@
 // It only prints text. Nothing it says is ever run.
 import { askClaude } from './claude.js';
 import { MODEL } from './llm.js';
+import { usesClaude } from './config.js';
 
 const OLLAMA = process.env.ASK_OLLAMA_URL || 'http://localhost:11434';
 const SYSTEM = `You help with a macOS terminal (zsh). Answer in plain English, 4 short lines at most.
@@ -15,9 +16,12 @@ export const isOpenQuestion = (text) => OPEN_RE.test(text);
 const clean = (t) => t.replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '').trim();
 
 export async function answer(question) {
-  if (process.env.ASK_ANSWER === 'claude') {
+  if (usesClaude() || process.env.ASK_ANSWER === 'claude') {
     try { return clean(await askClaude(question, SYSTEM)); }
-    catch { console.error('Claude unavailable, using the local model.'); }
+    catch (e) {
+      if (usesClaude()) throw new Error(`Claude is not available (${e.message}). Run: ask --setup`);
+      console.error('Claude unavailable, using the local model.');
+    }
   }
   let res;
   try {
