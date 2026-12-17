@@ -22,6 +22,7 @@ Examples:
 "what is in this folder" -> {"action":"list","name":null,"kind":null,"within_days":null,"dest":null,"previous":false,"pick":null}
 "find my repo on todo app" -> {"action":"find","name":"todo app","type":"repo","kind":null,"within_days":null,"dest":null,"previous":false,"pick":null}
 "find invoice pdf from last week" -> {"action":"find","name":"invoice","type":"file","kind":"pdf","within_days":7,"dest":null,"previous":false,"pick":null}
+"cd into reading" -> {"action":"find","name":"reading","type":"folder","kind":null,"within_days":null,"dest":null,"previous":false,"pick":null}
 "move it to Projects/Apps/" -> {"action":"move","name":null,"kind":null,"within_days":null,"dest":"Projects/Apps/","previous":true,"pick":null}
 "move the second one to ~/Desktop" -> {"action":"move","name":null,"kind":null,"within_days":null,"dest":"~/Desktop","previous":true,"pick":2}
 "copy them to backup/" -> {"action":"copy","name":null,"kind":null,"within_days":null,"dest":"backup/","previous":true,"pick":"all"}`;
