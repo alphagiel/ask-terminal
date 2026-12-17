@@ -10,6 +10,8 @@ import { pick } from './picker.js';
 import { answer } from './answer.js';
 import { runScript } from './run.js';
 import { busy } from './spinner.js';
+import { ensureBrain, runSetup } from './setup.js';
+import { usesClaude } from './config.js';
 import readline from 'node:readline/promises';
 import { statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -20,7 +22,7 @@ const debug = args.includes('--debug');
 const hidden = args.includes('--hidden');
 const text = args.filter((a) => !a.startsWith('--')).join(' ').trim();
 
-const HELP = (p = 'ask ') => `ask - plain English for your terminal (local AI: ${MODEL})
+const HELP = (p = 'ask ') => `ask - plain English for your terminal (${usesClaude() ? 'Claude subscription' : `local AI: ${MODEL}`})
 
 Find
   ${p}find invoice pdf from last week
@@ -52,7 +54,11 @@ Where am I
   ${p}where am I
 
 Not done yet: deleting files or branches, changing git. Ask and I'll show you how.
-Flags: --yes (skip confirm)  --hidden (search hidden folders)  --debug (show how it understood you)`;
+Flags: --yes (skip confirm)  --hidden (search hidden folders)  --debug (show how it understood you)
+       --setup (choose Ollama or your Claude subscription)`;
+
+if (args.includes('--setup')) process.exit((await runSetup()) ? 0 : 1);
+if (!args.includes('--help')) await ensureBrain();
 
 if (args.includes('--help') || !text) {
   if (!args.includes('--help') && process.stdin.isTTY && process.stdout.isTTY) {

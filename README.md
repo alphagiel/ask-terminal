@@ -16,7 +16,7 @@ Found: ~/Projects/Apps/todo-app
   Done
 ```
 
-No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git branch -vv`. It runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac, unless you turn on Claude for open questions.
+No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git branch -vv`. By default it runs on a **local AI model**, so it's free, private, and works offline. No API key. Nothing leaves your Mac, unless you choose Claude instead (`ask --setup`).
 
 [![npm](https://img.shields.io/npm/v/ask-terminal)](https://www.npmjs.com/package/ask-terminal)
 [![license](https://img.shields.io/npm/l/ask-terminal)](LICENSE)
@@ -25,7 +25,10 @@ No flags to remember. No `find . -name ... -mtime ...`, no `mkdir`, no `git bran
 
 ## Quick start (2 minutes)
 
-You need [Node 20+](https://nodejs.org) and [Ollama](https://ollama.com).
+You need [Node 20+](https://nodejs.org) and **one** of these:
+
+- [Ollama](https://ollama.com): local, free, private, offline (the default)
+- A Claude subscription with [Claude Code](https://claude.com/claude-code) installed: no Ollama, no model download
 
 ```bash
 # 1. get a small local model (one time)
@@ -41,7 +44,9 @@ npm install -g ask-terminal
 ask find invoice pdf from last week
 ```
 
-That's it. Make sure Ollama is running (the menu bar app, or `ollama serve`).
+The first time you run `ask`, it asks once how it should think: **Ollama** or **Claude subscription**. Your choice is saved. Change it any time with `ask --setup`.
+
+If you pick Ollama, make sure it's running (the menu bar app, or `ollama serve`). If you pick Claude, skip steps 1 and 1b above.
 
 ### Optional: jump into folders with "Go there (cd)"
 
@@ -113,6 +118,25 @@ It searches your whole home folder. It understands "repo", "folder" and "file", 
 
 ---
 
+## Don't want Ollama?
+
+Run `ask --setup` and pick **Claude subscription**. Ollama never starts, so it never eats your RAM.
+
+| | Ollama (default) | Claude subscription |
+| --- | --- | --- |
+| Cost | Free | Counts against your Claude plan |
+| Privacy | Stays on your Mac | Your sentence is sent to Claude |
+| Offline | Yes | No |
+| Speed | Fast once the model is loaded | A few seconds per request |
+| RAM | A few GB while the model is loaded | None |
+| Needs | Ollama and a model | Claude Code, logged in with a subscription |
+
+It uses your subscription login only. API keys and custom endpoints are stripped from the environment first, so it can't bill API credits.
+
+For one run without saving, set `ASK_BRAIN=claude` (or `ASK_BRAIN=ollama`).
+
+---
+
 ## Why local?
 
 | | ask-terminal | Cloud AI tools |
@@ -132,6 +156,7 @@ Trade-off: a small local model is less clever than a big cloud one. Plain phrasi
 - **`--yes`** skips the confirm on move and copy.
 - **`--hidden`** also searches hidden folders like `.config` and `.wrangler` (skipped by default).
 - **`--debug`** prints what the AI understood.
+- **`--setup`** choose Ollama or your Claude subscription (and the Ollama model).
 - Searches stop after 15 seconds and say so. Change it with `ASK_SEARCH_TIMEOUT_MS`.
 - In zsh, put quotes around anything with `?` or `*`.
 
@@ -139,8 +164,9 @@ Trade-off: a small local model is less clever than a big cloud one. Plain phrasi
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `ASK_ANSWER` | off | Set to `claude` to answer open questions with your Claude subscription. The question leaves your Mac and counts against your plan |
-| `ASK_MODEL` | `qwen2.5vl:3b` | Which Ollama model to use |
+| `ASK_BRAIN` | saved choice | `ollama` or `claude`. Overrides the choice saved by `ask --setup` for this run |
+| `ASK_ANSWER` | off | Set to `claude` to answer only open questions with Claude while the rest stays on Ollama |
+| `ASK_MODEL` | `qwen2.5vl:3b` | Which Ollama model to use (overrides the one saved by `ask --setup`) |
 | `ASK_OLLAMA_URL` | `http://localhost:11434` | Where Ollama is running |
 | `ASK_SEARCH_TIMEOUT_MS` | `15000` | How long a search can run |
 
@@ -152,7 +178,9 @@ export ASK_MODEL=your-model-name   # any small chat model you've pulled
 
 ## Troubleshooting
 
-**"Ollama is not running."** Open the Ollama app, or run `ollama serve`.
+**"Ollama is not running."** Open the Ollama app, or run `ollama serve`. Or run `ask --setup` and switch to Claude.
+
+**"Claude is not available."** Install Claude Code and log in with your subscription (not an API key), then run `ask --setup`.
 
 **"Didn't get that."** Rephrase with a clear verb: *find*, *move*, *copy*, *open*.
 
@@ -192,6 +220,7 @@ cd() {
 2. The local model replies with a tiny JSON form (`action`, `name`, `type`, `dest`...).
 3. The tool searches with Spotlight (falls back to `find`), ranks the closest name matches first, and shows a picker.
 4. Your last results are saved to `~/.ask-files/last.json`, so "it" works on the next command.
+5. Your choice of Ollama or Claude is saved to `~/.ask-files/config.json`.
 
 Small JavaScript with zero dependencies. Easy to read: it's all in `src/`.
 
@@ -205,7 +234,7 @@ Small JavaScript with zero dependencies. Easy to read: it's all in `src/`.
 
 ## Contributing
 
-Issues and PRs welcome. Ideas: Linux support, bash and fish helpers, more actions (rename, delete, zip, git changes), a setup command that picks a model for you.
+Issues and PRs welcome. Ideas: Linux support, bash and fish helpers, more actions (rename, delete, zip, git changes).
 
 ## License
 

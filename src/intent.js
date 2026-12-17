@@ -8,6 +8,7 @@ import { busy } from './spinner.js';
 import { CANT, CANT_LABEL } from './cant.js';
 import { isOpenQuestion } from './answer.js';
 import { buildRun } from './run.js';
+import { usesClaude } from './config.js';
 import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -82,6 +83,7 @@ export async function parseIntent(text) {
   if (run) return run;
   const open = { action: 'answer', question: text };
   if (isOpenQuestion(text)) return open;
+  if (usesClaude()) return busy('thinking', () => askModel(text)); // no Ollama: skip the embeddings router
   let r;
   try { r = await busy('thinking', () => route(text)); }
   catch {
