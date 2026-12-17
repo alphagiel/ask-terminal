@@ -217,9 +217,15 @@ try {
     if (!f) { console.log(`There is no #${intent.pick}.`); process.exit(1); }
     chosen = [f];
   } else if (intent.pick !== 'all' && files.length > 1) {
-    console.log('Which one? Say "the first one", "the second one", or "all of them":');
-    list(files);
-    process.exit(1);
+    if (!process.stdin.isTTY) {
+      console.log('Which one? Say "the first one", "the second one", or "all of them":');
+      list(files);
+      process.exit(1);
+    }
+    // Nobody is there to answer a typed question (it would go to the shell), so show a menu.
+    const i = await pick('Which one?', [...files.map(tidy), 'All of them']);
+    if (i < 0) process.exit(0);
+    chosen = i === files.length ? files : [files[i]];
   }
 
   if (intent.action === 'open' || intent.action === 'reveal') {
